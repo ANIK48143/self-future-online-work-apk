@@ -20,7 +20,11 @@
         },
         "phone": {
           ".write": "auth != null && auth.uid == $uid",
-          ".validate": "newData.isString() || !newData.exists()"
+          ".validate": "newData.isString() && newData.val() == auth.token.phone_number"
+        },
+        "createdAt": {
+          ".write": "auth != null && auth.uid == $uid",
+          ".validate": "newData.isNumber() || !newData.exists()"
         }
       }
     },
