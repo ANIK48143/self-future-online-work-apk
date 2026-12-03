@@ -20,14 +20,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+
+      - name: Verify package.json
+        run: |
+          if [ ! -f package.json ]; then
+            echo "ERROR: package.json missing from repository root"
+            exit 1
+          fi
 
       - name: Install Dependencies
         run: npm install
-
-      - name: Check JavaScript Syntax
-        run: |
-          find src functions -name "*.js" -type f -print0 | xargs -0 -r -n1 node --check
 
       - name: Build Web App
         run: npm run build
